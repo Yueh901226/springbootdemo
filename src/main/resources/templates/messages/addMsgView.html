@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>新增訊息</title>
+</head>
+<body>
+	<div th:replace="~{layout/navbar}"></div>
+	<div class="container">
+		<h1>新增訊息</h1>
+
+		<div class="card">
+			<div class="card-header">請填入新訊息</div>
+			<div class="card-body">
+				
+				<form method="post" th:action="@{/msg/addPost}">
+				<label for="msg" class="form-label">新訊息</label>
+				<input id="msg" name="newText" class="form-control" required />
+				
+				<br>
+				<input type="submit" value="送出"  class="btn btn-primary" />
+				</form>
+			</div>
+		</div>
+		
+		<br>
+		<div th:if="${lastestMsg}" class="card">
+			<div class="card-header">最新的訊息時間: <span th:text="${#dates.format(lastestMsg.added,'yyyy年MM月dd日 HH:mm:ss')}"></span> </div>
+			<div class="card-body">
+				<p th:text="${lastestMsg.text}"></p>
+	
+			</div>
+		</div>
+		
+
+
+	</div>
+
+
+</body>
+</html>

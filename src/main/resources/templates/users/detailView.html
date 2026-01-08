@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>登入</title>
+</head>
+<body>
+	<div th:replace="~{layout/navbar}"></div>
+	<div class="container">
+		
+		<h1>我的資訊</h1>
+		
+		<h3 th:if="${okMsg}" th:text="${okMsg}"></h3>
+		
+		
+		<div th:if="! ${usersDetail}" class="card">
+			<div class="card-body">
+				<form method="post" th:action="@{/users/detailPost}">
+				<label for="address" class="form-label">地址</label> 
+				<input id="address"  class="form-control" name="address" required /> 
+				<br>
+				
+				<label for="phone" class="form-label">電話</label> 
+				<input id="phone"  class="form-control" name="phone" required /> 
+				<br>
+				
+				<label for="cardNum" class="form-label">卡號</label> 
+				<input id="cardNum"  class="form-control" name="cardNum" required /> 
+				<br>
+				
+				<input type="submit" class="btn btn-outline-primary" value="送出" />
+				</form>
+
+			</div>
+		</div>
+		
+		<div th:if="${usersDetail}" class="card">
+			<div class="card-body">
+				
+				<form method="post" th:action="@{/users/detailPost}">
+				<label for="address" class="form-label">地址</label>
+				<input id="address" th:value="${usersDetail.address}" name="address" class="form-control" required />
+				<br>		
+				
+				<label for="phone" class="form-label">電話</label>
+				<input id="phone"  th:value="${usersDetail.phone}" name="phone" class="form-control" required />
+				<br>
+				
+				<label for="cardNum" class="form-label">卡號</label>
+				<input id="cardNum"  th:value="${usersDetail.cardNumber}" name="cardNum" class="form-control" required />
+				<br>
+	
+				<input type="submit" value="送出"  class="btn btn-primary" />
+				</form>
+			</div>
+		</div>
+		
+
+	</div>
+</body>
+</html>

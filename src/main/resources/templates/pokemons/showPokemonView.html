@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>圖鑑</title>
+</head>
+<body>
+<div th:replace="~{layout/navbar}"></div>
+
+	<div class="container">
+   	<h1>圖鑑</h1>
+   
+   
+	<th:block th:each=" aNum : ${#numbers.sequence(1,15)}">
+  		<span th:text="${aNum}"></span> |
+	</th:block>
+
+
+	<h3 th:if="${emptyData}">目前沒有資料</h3>
+
+
+	<th:block th:switch="${emptyData}">
+   	<h3 th:case="${true}">目前沒有資料</h3>
+   	<h3 th:case="${false}">找到資料了 </h3>
+	</th:block>
+
+	<th:block th:each=" pokemon : ${pokemonList}">
+
+		<div th:text=" 'ID:' + ${pokemon.id} "></div>
+		<div th:text=" '姓名:' + ${pokemon.name} "></div>
+		<div th:text=" '屬性1:' + ${pokemon.type1} "></div>
+		<div th:text=" '屬性2:' + ${pokemon.type2} "></div>
+		<div><a th:href="@{/pokemon/delete(id=${pokemon.id})}">刪除</a> </div>
+		<div><a th:href="@{/pokemon/edit(id=${pokemon.id})}"> 編輯</a></div>
+		<div>============================================</div>
+	</th:block>
+
+<div th:replace="~{layout/footer}"></div>
+</div>
+
+
+</body>
+</html>

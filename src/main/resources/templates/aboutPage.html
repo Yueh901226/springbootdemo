@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>關於我們</title>
+</head>
+<body>
+<div th:replace="~{layout/navbar}"></div>
+<h1>關於我們</h1>
+
+<p th:text="${msg1}"></p>
+<p th:text="${msg2}"></p>
+
+<p>[[${msg2}]]</p>
+<div th:replace="~{layout/footer}"></div>
+</body>
+</html>

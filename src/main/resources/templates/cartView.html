@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>購物車</title>
+</head>
+<body>
+<div th:replace="~{layout/navbar}"></div>
+
+<div class="container">
+    <h1>購物車</h1>
+    
+    <h3 th:if="${addToCartOne}" th:text="${addToCartOne}"></h3>
+    <h3 th:if="${minusCartOne}" th:text="${minusCartOne}"></h3>
+    <h3 th:if="${emptyCart}" th:text="${emptyCart}"></h3>
+    <h3 th:if="${numError}" th:text="${numError}"></h3>
+   
+
+    
+    <table th:if="! ${emptyCart}">
+      <thead>
+        <tr>
+	        <th>照片</th>
+	        <th>照片名稱</th>
+	        <th>減</th>
+	        <th>數量</th>  
+	        <th>加</th>
+        </tr>
+      </thead> 
+      <tbody>
+       <th:block th:each=" oneCart  : ${cartList}">
+         <tr>
+           <td><img width="250px" th:src="@{/goodphoto/download(id=${oneCart.goodPhoto.id})}" /> </td>
+           <td th:text="${oneCart.goodPhoto.photoName}"></td>
+           <td><a th:href="@{/cart/minus(pid=${oneCart.goodPhoto.id})}">-</a></td>
+           <td th:text="${oneCart.countNum}"></td> 
+           <td><a th:href="@{/cart/add2(pid=${oneCart.goodPhoto.id})}">+</a></td>
+         </tr>
+       </th:block>
+      </tbody>
+    
+    </table>
+    
+    
+    
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>編輯訊息</title>
+</head>
+<body>
+<div th:replace="~{layout/navbar}"></div>
+	<div class="container">
+		<h1>編輯訊息</h1>
+		
+		<h3 th:if="${updateOK}" th:text="${updateOK}"></h3>
+		
+		<h3 th:if="${errorMsg}" th:text="${errorMsg}"></h3>
+		
+		<div th:if="${messages}" class="card">
+			<div class="card-body">
+				
+				<form th:method="PUT" th:action="@{/msg/editPost}">
+				<label for="msg" class="form-label">編輯訊息</label>
+				<input 
+				 id="msg" 
+				 required 
+				 th:value="${messages.text}"
+				 name="text" 
+				 class="form-control" />
+				
+				<br>
+				<input type="submit" value="送出"  class="btn btn-primary" />
+				</form>
+			</div>
+		</div>
+
+    </div>
+
+</body>
+</html>

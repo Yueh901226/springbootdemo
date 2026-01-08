@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>Good Photo 圖片上傳</title>
+</head>
+<body>
+<div th:replace="~{layout/navbar}"></div>
+﻿
+<div class="container">
+    <h1>Good Photo 圖片上傳</h1>
+    
+    <h3 th:if="${okMsg}" th:text="${okMsg}"></h3>
+    <h3 th:if="${errorMsg}" th:text="${errorMsg}"></h3>
+    
+    <div class="card">
+			<div class="card-header">圖片上傳</div>
+			<div class="card-body">
+				
+				<form method="post" enctype="multipart/form-data" th:action="@{/goodphoto/addPost}">
+				<label for="photoName" class="form-label">圖片名稱</label>
+				<input id="photoName" name="photoName" class="form-control" required />
+				
+				
+				<label for="file" class="form-label">圖片</label>
+				<input id="file" type="file" name="file" class="form-control" required />
+				
+				<br>
+				<input type="submit" value="送出"  class="btn btn-primary" />
+				</form>
+			</div>
+		</div>
+    
+</div>
+﻿
+﻿<div th:replace="~{layout/footer}"></div>
+</body>
+</html>

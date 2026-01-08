@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>客戶資料</title>
+</head>
+<body>
+<div th:replace="~{layout/navbar}"></div>
+<h2 th:text="${emptyMsg} ? ${emptyMsg} : '有東西'" ></h2>
+
+<h1>客戶資料</h1>
+
+<div th:if="${customer}" id=result>
+<h3>ID: <span th:text="${customer.id}"></span> </h3>
+<h3>姓名: <span th:text="${customer.name}"></span> </h3>
+<h3>客戶等級: <span th:text="${customer.level}"></span> </h3>
+</div>
+
+<div th:if="${customer}" th:object="${customer}" id=result>
+<h3>ID: <span th:text="*{id}"></span> </h3>
+<h3>姓名: <span th:text="*{name}"></span> </h3>
+<h3>客戶等級: <span th:text="*{level}"></span> </h3>
+</div>
+
+<div th:if="${customer}" id=result>
+<h3 th:text=" 'ID:' + ${customer.id} "></h3>
+<h3 th:text=" '姓名:' + ${customer.name} "></h3>
+<h3 th:text=" '客戶等級:' + ${customer.level} "></h3>
+</div>
+
+
+<div th:replace="~{layout/footer}"></div>
+</body>
+</html>

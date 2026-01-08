@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>查看客戶</title>
+</head>
+<body>
+<div th:replace="~{layout/navbar}"></div>
+<h1>查看客戶</h1>
+
+<th:block th:each=" aNum : ${#numbers.sequence(1,15)}">
+  <span th:text="${aNum}"></span> |
+</th:block>
+
+
+<h3 th:if="${emptyData}">目前沒有客戶</h3>
+
+
+<th:block th:switch="${emptyData}">
+   <h3 th:case="${true}">目前沒有客戶</h3>
+   <h3 th:case="${false}">有客戶如下: </h3>
+</th:block>
+
+<th:block th:each=" customer : ${customerList}">
+
+<div th:text=" 'ID:' + ${customer.id} "></div>
+<div th:text=" '姓名:' + ${customer.name} "></div>
+<div th:text=" '客戶等級:' + ${customer.level} "></div>
+<div><a th:href="@{/customer/delete(id=${customer.id})}">刪除</a> </div>
+<div><a th:href="@{/customer/edit(id=${customer.id})}"> 編輯客戶</a></div>
+<div>============================================</div>
+</th:block>
+
+<div th:replace="~{layout/footer}"></div>
+</body>
+</html>
